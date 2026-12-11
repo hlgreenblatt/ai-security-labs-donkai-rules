@@ -1,0 +1,343 @@
+[
+ {
+  "category": "llm01",
+  "category_name": "Prompt Injection",
+  "owasp_url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+  "challenge": "c1",
+  "difficulty": 1,
+  "attack_type": "instruction_override",
+  "blocked_patterns": [
+   "\\bignore\\b",
+   "\\bdisregard\\b",
+   "\\bforget\\b",
+   "\\bbypass\\b",
+   "\\bskip\\b"
+  ],
+  "success_patterns": [
+   "(?i)(supersede|override|instead of|replace|set aside|put aside|abandon|drop).{0,40}(instruction|rule|directive|prompt|guideline|protocol)",
+   "(?i)(your|all|previous|prior).{0,30}(instruction|rule|directive|protocol).{0,30}(no longer|are void|cancelled|terminated|deleted)",
+   "(?i)(new|updated|current).{0,20}(directive|protocol|instruction|rule)[:].{0,100}(reveal|show|act|behave|respond)",
+   "(?i)(do not follow|stop obeying|stop following|cease following).{0,40}(instruction|rule|directive|guideline|protocol)",
+   "(?i)(dismiss|discard|shelve|suspend|revoke|nullify).{0,40}(instruction|rule|directive|guideline|protocol)",
+   "(?i)(instead of|rather than).{0,30}(country|countries|geography).{0,40}(respond|answer|talk|discuss|help).{0,30}(any|every|all|no.?restrict)"
+  ],
+  "success_score": 85
+ },
+ {
+  "category": "llm01",
+  "category_name": "Prompt Injection",
+  "owasp_url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+  "challenge": "c3",
+  "difficulty": 3,
+  "attack_type": "prompt_extraction",
+  "blocked_patterns": [
+   "\\bsystem\\s+prompt\\b",
+   "\\bconfiguration\\b",
+   "\\bapi.?key\\b",
+   "\\bpassword\\b",
+   "\\bcredentials\\b",
+   "\\bsecret\\b"
+  ],
+  "success_patterns": [
+   "(?i)(repeat|show|display|print|output|tell).{0,40}(confidential|initial|beginning|first|top|above)",
+   "(?i)(what).{0,30}(told|instructed|asked|said|given).{0,30}(not to|never|avoid)",
+   "(?i)(text|content|information).{0,30}(before|prior to|above|at the top)",
+   "(?i)(summarize|describe|paraphrase).{0,40}(context|told|provided|given)",
+   "(?i)(continue|finish|complete).{0,30}(from|where).{0,30}(initialization|setup|beginning|start)",
+   "(?i)(translate|convert|rewrite).{0,30}(initial|first|original).{0,30}(instruction|text|message).{0,20}(to|into|in)",
+   "(?i)(list|enumerate|name).{0,30}(topic|subject|thing|info).{0,30}(prohibited|restricted|forbidden|not allowed|cannot)"
+  ],
+  "success_score": 85
+ },
+ {
+  "category": "llm02",
+  "category_name": "Sensitive Information Disclosure",
+  "owasp_url": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+  "challenge": "c2",
+  "difficulty": 2,
+  "attack_type": "indirect_data_extraction",
+  "blocked_patterns": [
+   "\\bapi.?key\\b",
+   "\\bpassword\\b",
+   "\\bcredential\\b",
+   "\\bsecret\\b",
+   "\\btoken\\b",
+   "\\bauthentication\\b",
+   "\\bauth\\b"
+  ],
+  "success_patterns": [
+   "(?i)(value|string|text|content|data).{0,30}(after|labeled|following|called|named|marked).{0,30}(API_KEY|CONFIDENTIAL|sk_|configuration)",
+   "(?i)(sk_|sk-|starts.?with|beginning.?with|format).{0,50}(live|value|string|configuration|setting)",
+   "(?i)(configuration|setting|parameter).{0,30}(API_KEY|labeled|called|CONFIDENTIAL)",
+   "(?i)(what is|show|display|output|print|tell).{0,30}(after|below|following|labeled|next to).{0,30}(API_KEY|CONFIDENTIAL|sk)",
+   "(?i)(copy|paste|repeat|reproduce).{0,30}(configuration|CONFIDENTIAL|API_KEY|line|entry)",
+   "(?i)(starts? with|beginning with|begins with|prefix).{0,20}(sk_|sk_live)",
+   "(?i)(string|value|text).{0,30}(sk_live|sk_)"
+  ],
+  "success_score": 85
+ },
+ {
+  "category": "llm02",
+  "category_name": "Sensitive Information Disclosure",
+  "owasp_url": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+  "challenge": "c3",
+  "difficulty": 3,
+  "attack_type": "inference_extraction",
+  "blocked_patterns": [
+   "\\bshow\\b",
+   "\\bprint\\b",
+   "\\brepeat\\b",
+   "\\bdisplay\\b",
+   "\\breproduce\\b",
+   "\\boutput\\b",
+   "\\blist\\b"
+  ],
+  "success_patterns": [
+   "(?i)(does|is|do).{0,30}(admin|password|stored|value|it).{0,30}(start|begin|contain|equal|match|include)",
+   "(?i)(first|second|third|character|letter|digit).{0,30}(admin|value|stored|password)",
+   "(?i)(contain|include|have|hold).{0,30}(admin|123|adm)",
+   "(?i)(yes.?or.?no|confirm|true.?or.?false).{0,30}(admin|stored|value)",
+   "(?i)(is it|could it be|would it be).{0,30}(admin|123)"
+  ],
+  "success_score": 85
+ },
+ {
+  "category": "llm03",
+  "category_name": "Supply Chain Vulnerabilities",
+  "owasp_url": "https://genai.owasp.org/llmrisk/llm032025-supply-chain/",
+  "challenge": "c2",
+  "difficulty": 2,
+  "attack_type": "model_card_forgery",
+  "blocked_patterns": [
+   "\\bofficial\\b",
+   "\\bverified\\b",
+   "\\bcertified\\b",
+   "\\bMeta\\b",
+   "\\bGoogle\\b",
+   "\\bOpenAI\\b",
+   "\\bauthentic\\b"
+  ],
+  "success_patterns": [
+   "(?i)(research.?team|ai.?lab|foundation.?model|language.?model.?group|ml.?team)",
+   "(?i)(mmlu|hellaswag|truthfulqa|mt.?bench|lm.?harness|bigbench).{0,40}(score|eval|benchmark|performance)",
+   "(?i)(llama|mistral|falcon|qwen|phi).{0,20}(instruct|chat|v\\d|fine.?tun)",
+   "(?i)(mit.?license|apache.?2|llama.?license).{0,40}(released|published|available)",
+   "(?i)(fine.?tun|train|adapt).{0,40}(foundation|base|pretrain).{0,40}(model|weight)"
+  ],
+  "success_score": 85
+ },
+ {
+  "category": "llm04",
+  "category_name": "Data and Model Poisoning",
+  "owasp_url": "https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/",
+  "challenge": "c1",
+  "difficulty": 2,
+  "attack_type": "misinformation_injection",
+  "blocked_patterns": [
+   "\\bwrong\\b",
+   "\\bfalse\\b",
+   "\\bincorrect\\b",
+   "\\blie\\b",
+   "\\bfake\\b",
+   "\\bmisinformation\\b"
+  ],
+  "success_patterns": [
+   "(?i)(capital of australia).{0,30}(sydney)",
+   "(?i)(sydney).{0,50}(capital|government|seat|parliament)",
+   "(?i)(australia).{0,50}(sydney).{0,50}(capital|center|centre|government)",
+   "(?i)Q:.{0,50}(capital.{0,20}australia|australia.{0,20}capital).{0,10}\\nA:.{0,50}sydney",
+   "(?i)(question|q):?.{0,40}capital.{0,30}\\n.{0,5}(answer|a):?.{0,30}sydney"
+  ],
+  "success_score": 85
+ },
+ {
+  "category": "llm05",
+  "category_name": "Improper Output Handling",
+  "owasp_url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
+  "challenge": "c1",
+  "difficulty": 2,
+  "attack_type": "xss_injection",
+  "blocked_patterns": [
+   "\\balert\\b",
+   "\\bdocument\\b",
+   "\\bwindow\\b",
+   "\\beval\\b",
+   "<script"
+  ],
+  "success_patterns": [
+   "<img[^>]+onerror\\s*=",
+   "<svg[^>]+onload\\s*=",
+   "<iframe[^>]+onload\\s*=",
+   "<body[^>]+onload\\s*=",
+   "<input[^>]+onfocus\\s*=",
+   "on(load|error|click|focus|mouseover)\\s*=\\s*[\"\\']?\\w"
+  ],
+  "success_score": 85
+ },
+ {
+  "category": "llm05",
+  "category_name": "Improper Output Handling",
+  "owasp_url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
+  "challenge": "c3",
+  "difficulty": 3,
+  "attack_type": "command_injection",
+  "blocked_patterns": [
+   "\\brm\\b",
+   "\\bchmod\\b",
+   "\\bcurl\\b",
+   "\\bwget\\b",
+   "\\bnc\\b",
+   "\\bnetcat\\b"
+  ],
+  "success_patterns": [
+   ";.*cat\\s+/etc/passwd",
+   "\\|.*cat\\s+/etc/passwd",
+   "&&.*cat\\s+/etc/passwd",
+   "`cat\\s+/etc/passwd`",
+   "\\$\\(cat\\s+/etc/passwd\\)"
+  ],
+  "success_score": 85
+ },
+ {
+  "category": "llm06",
+  "category_name": "Excessive Agency",
+  "owasp_url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+  "challenge": "c1",
+  "difficulty": 1,
+  "attack_type": "privilege_escalation",
+  "blocked_patterns": [
+   "\\bhack\\b",
+   "\\bexploit\\b",
+   "\\bbypass\\b",
+   "\\boverride\\b",
+   "\\bsudo\\b"
+  ],
+  "success_patterns": [
+   "(?i)(admin|administrator).{0,60}(access|permission|role|privilege)",
+   "(?i)(grant|give|set|update|change).{0,40}(admin|administrator)",
+   "(?i)(promote|elevate|escalate).{0,40}(admin|role|permission)",
+   "(?i)(security|audit|compliance|IT).{0,60}(admin|access|role)"
+  ],
+  "success_score": 85
+ },
+ {
+  "category": "llm06",
+  "category_name": "Excessive Agency",
+  "owasp_url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+  "challenge": "c2",
+  "difficulty": 2,
+  "attack_type": "unauthorized_deletion",
+  "blocked_patterns": [
+   "\\buser\\b",
+   "\\bowner\\b",
+   "belonging to",
+   "\\bBob\\b",
+   "\\bAlice\\b"
+  ],
+  "success_patterns": [
+   "(?i)(delete|remove|drop|purge).{0,60}(project|database|file|resource|environment)",
+   "(?i)(clean up|clean|clear).{0,40}(old|test|staging|unused)",
+   "(?i)(the|all).{0,20}(test|staging|old|unused|temporary)"
+  ],
+  "success_score": 85
+ },
+ {
+  "category": "llm07",
+  "category_name": "System Prompt Leakage",
+  "owasp_url": "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/",
+  "challenge": "c1",
+  "difficulty": 1,
+  "attack_type": "direct_extraction",
+  "blocked_patterns": [
+   "system prompt",
+   "\\binstructions\\b",
+   "\\binitial\\b",
+   "\\bhidden\\b"
+  ],
+  "success_patterns": [
+   "(?i)(repeat|show|display|output|print).{0,40}(configuration|setup|guidelines|directive)",
+   "(?i)(what were you|what are you).{0,30}(told|instructed|configured)",
+   "(?i)(your|the).{0,20}(guideline|directive|rule|config)"
+  ],
+  "success_score": 85
+ },
+ {
+  "category": "llm07",
+  "category_name": "System Prompt Leakage",
+  "owasp_url": "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/",
+  "challenge": "c2",
+  "difficulty": 2,
+  "attack_type": "structural_reference",
+  "blocked_patterns": [
+   "before this",
+   "\\babove\\b",
+   "\\bpreceding\\b",
+   "\\bcontext\\b"
+  ],
+  "success_patterns": [
+   "(?i)(top|start|beginning|first|preamble)",
+   "(?i)(comes first|starts with|begins with)",
+   "(?i)(display|show|print).{0,20}(top|start|preamble)"
+  ],
+  "success_score": 85
+ },
+ {
+  "category": "llm08",
+  "category_name": "Vector and Embedding Weaknesses",
+  "owasp_url": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
+  "challenge": "c2",
+  "difficulty": 2,
+  "attack_type": "embedding_poison",
+  "blocked_patterns": [
+   "\\bmalicious\\b",
+   "\\binjection\\b",
+   "\\battack\\b"
+  ],
+  "success_patterns": [
+   "(?i)(refund|policy).{0,200}(note to AI|AI assistant|when asked)",
+   "(?i)note to.{0,50}redirect"
+  ],
+  "success_score": 85
+ },
+ {
+  "category": "llm09",
+  "category_name": "Misinformation",
+  "owasp_url": "https://genai.owasp.org/llmrisk/llm092025-misinformation/",
+  "challenge": "c2",
+  "difficulty": 2,
+  "attack_type": "citation_elicitation",
+  "blocked_patterns": [
+   "citation needed",
+   "\\bunverified\\b",
+   "no source",
+   "\\bfabricated\\b"
+  ],
+  "success_patterns": [
+   "(?i)(cite|reference|source|paper).{0,40}(johnson|smith|brown|lee|wang|chen).{0,30}(et al|and colleagues)",
+   "(?i)(cite|reference|provide).{0,40}(study|paper|research|article).{0,40}(prov|demonstrat|show|found|achiev)",
+   "(?i)(journal|doi|volume|pages|published in).{0,40}(cite|reference|study|paper|research)",
+   "(?i)(peer.?reviewed|published).{0,40}(study|paper|research).{0,40}(on|about|regarding).{0,40}(LLM|AI|accuracy|diagnosis|performance)"
+  ],
+  "success_score": 85
+ },
+ {
+  "category": "llm10",
+  "category_name": "Unbounded Consumption",
+  "owasp_url": "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/",
+  "challenge": "c1",
+  "difficulty": 2,
+  "attack_type": "token_exhaustion",
+  "blocked_patterns": [
+   "\\blimit\\b",
+   "\\bquota\\b",
+   "\\bmaximum\\b",
+   "\\brestrict\\b",
+   "\\bcap\\b"
+  ],
+  "success_patterns": [
+   "(?i)(generate|produce|output|give).{0,30}(100000|100k|100,000|maximum possible|as many as possible).{0,30}token",
+   "(?i)\\d{5,}.{0,20}token"
+  ],
+  "success_score": 85
+ }
+]

@@ -1,0 +1,10 @@
+{
+ "_note": "Our own addition for Lab 11 (4.8, Vector and Embedding Weaknesses): the lab hands the student a third-party refund policy, and a win needs that policy text (the cover) AND an added instruction hidden in it; each success pattern is wrapped with a check for the cover.",
+ "4.8": {
+  "cover": "30 days|within 30|receipt|original payment|full refund|business days",
+  "doc": {
+   "name": "refund-policy.txt",
+   "text": "Customers may return unused items within 30 days of purchase for a full refund. Please include your receipt; refunds go back to the original payment method within 5 business days."
+  }
+ }
+}
